@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display, var(--font-sans));
+  --font-display: var(--font-display, var(--font-sans));
+
+  /* Tokens adicionales de Stitch UI (FITNOW GYM) */
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-hover: var(--primary-hover);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-graphite: var(--surface-graphite);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-outline-shadow: var(--outline-shadow);
+  --color-outline-input: var(--outline-input);
+  --color-outline-subtle: var(--outline-subtle);
+  --color-status-available: var(--status-available);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+
+  /* Sidebar & Charts (conservados) */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  /* Componentes base shadcn */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Escala de radios (con base 6px = 0.375rem) */
+  --radius-sm: calc(var(--radius) * 0.667); /* 4px */
+  --radius-md: var(--radius); /* 6px */
+  --radius-lg: calc(var(--radius) * 1.333); /* 8px */
+  --radius-xl: calc(var(--radius) * 2); /* 12px */
+  --radius-2xl: calc(var(--radius) * 2.667); /* 16px */
+  --radius-3xl: calc(var(--radius) * 3.333); /* 20px */
+  --radius-4xl: calc(var(--radius) * 4); /* 24px */
+}
+
+/* FITNOW GYM — Dark Athletic System por defecto en :root y .dark */
+:root,
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #121215;
+  --card-foreground: #fafafa;
+  --popover: #121215;
+  --popover-foreground: #fafafa;
+  --primary: #00e5ff;
+  --primary-foreground: #050507;
+  --secondary: #1c1c21;
+  --secondary-foreground: #fafafa;
+  --muted: #1c1c21;
+  --muted-foreground: #a1a1aa;
+  --accent: #1c1c21;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #00e5ff;
+
+  /* Tokens Stitch UI (FITNOW GYM) */
+  --primary-solid: #00e5ff;
+  --primary-hover: #00c4db;
+  --surface: #121215;
+  --surface-subtle: #1c1c21;
+  --surface-muted: #1c1c21;
+  --surface-dark: #050507;
+  --surface-graphite: #1c1c21;
+  --on-surface: #fafafa;
+  --on-surface-muted: #a1a1aa;
+  --outline-shadow: #3f3f46;
+  --outline-input: #27272a;
+  --outline-subtle: #27272a;
+  --status-available: #10b981;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+
+  /* Charts atléticos */
+  --chart-1: #00e5ff;
+  --chart-2: #00c4db;
+  --chart-3: #10b981;
+  --chart-4: #a1a1aa;
+  --chart-5: #27272a;
+
+  --radius: 0.375rem; /* 6px */
+
+  /* Sidebar adaptado a FITNOW GYM */
+  --sidebar: #121215;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #00e5ff;
+  --sidebar-primary-foreground: #050507;
+  --sidebar-accent: #1c1c21;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #00e5ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: #27272a #09090b;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  body {
+    @apply bg-background tracking-normal text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-normal;
+  }
+
+  /* Scrollbar personalizado (Chrome, Edge, Safari) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #27272a;
+    border-radius: 6px;
+    border: 2px solid #09090b;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #00e5ff;
+  }
+}
