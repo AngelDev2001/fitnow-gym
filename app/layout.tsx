@@ -1,9 +1,9 @@
-import type {Metadata} from 'next';
-import {Geist_Mono, Inter, Plus_Jakarta_Sans} from 'next/font/google';
+import type { Metadata } from 'next';
+import { Geist_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import {Header} from '@/components/header';
-import {Footer} from '@/components/footer';
-import {Toaster} from '@/components/ui/sonner';
+import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
+import { Toaster } from '@/components/ui/sonner';
 
 const inter = Inter({
   variable: '--font-sans',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | FITNOW GYM',
   },
   description:
-      'Entrena en nuestras 3 sedes en San Juan de Miraflores, Lima (Canevaro, Av. y Pasaje). Musculación, peso libre, máquinas biomecánicas y asesoría en sala. Planes mensuales desde S/ 69.',
+    'Entrena en nuestras 3 sedes en San Juan de Miraflores, Lima (Canevaro, Av. y Pasaje). Musculación, peso libre, máquinas biomecánicas y asesoría en sala. Planes mensuales desde S/ 69.',
   keywords: [
     'gimnasio en San Juan de Miraflores',
     'gym SJM Lima',
@@ -65,29 +65,29 @@ export const metadata: Metadata = {
     siteName: 'FITNOW GYM',
     title: 'FITNOW GYM | Fuerza Real, Disciplina Diaria y 3 Sedes en SJM',
     description:
-        'Sala de musculación completa, asesoría de entrenadores en sala y horarios desde las 5:30 a. m. en Canevaro, Av. y Pasaje. Planes mensuales desde S/ 69.',
+      'Sala de musculación completa, asesoría de entrenadores en sala y horarios desde las 5:30 a. m. en Canevaro, Av. y Pasaje. Planes mensuales desde S/ 69.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'FITNOW GYM | Gimnasio en San Juan de Miraflores, Lima',
     description:
-        '3 sedes en San Juan de Miraflores (Canevaro, Av. y Pasaje). Horarios desde las 5:30 a. m. y planes mensuales desde S/ 69.',
+      '3 sedes en San Juan de Miraflores (Canevaro, Av. y Pasaje). Horarios desde las 5:30 a. m. y planes mensuales desde S/ 69.',
   },
   category: 'sports',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-      <html
-          lang="es"
-          className={`${inter.variable} ${plusJakartaSans.variable} ${geistMono.variable} dark h-full antialiased`}
-      >
+    <html
+      lang="es"
+      className={`${inter.variable} ${plusJakartaSans.variable} ${geistMono.variable} dark h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-      <Toaster />
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
+        <Toaster />
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
-      </html>
+    </html>
   );
 }
