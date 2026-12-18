@@ -1,5 +1,4 @@
-import type { Metadata } from 'next';
-import { ComplaintsBookForm } from '@/components/sections/complaints-book-form';
+import type {Metadata} from 'next';
 
 export const metadata: Metadata = {
   title: 'Libro de Reclamaciones',
@@ -8,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LibroDeReclamacionesPage() {
-  return <ComplaintsBookForm />;
+  return <h2>TEST</h2>;
 }

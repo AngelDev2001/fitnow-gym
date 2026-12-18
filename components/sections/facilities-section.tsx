@@ -1,52 +1,72 @@
-import Image from 'next/image';
-import { Container } from '@/components/container';
-import { GYM_FACILITIES } from '@/lib/gym-data';
-import { cn } from '@/lib/utils';
+import {Container} from "@/components/container";
+
+const FACILITY_ZONES = [
+    { number: "01", title: "Musculación y peso libre" },
+    { number: "02", title: "Máquinas biomecánicas y poleas" },
+    { number: "03", title: "Zona cardio y resistencia" },
+    { number: "04", title: "Área funcional y lockers" },
+];
 
 export function FacilitiesSection() {
-  return (
-    <section id="instalaciones" className="scroll-mt-24 py-12 lg:py-16">
-      <Container className="flex flex-col gap-6">
-        <h2 className="font-heading text-3xl font-bold tracking-normal text-foreground sm:text-4xl">
-          Equipamiento pensado para entrenar sin esperas
-        </h2>
-
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {GYM_FACILITIES.map((item) => (
-            <article
-              key={item.number}
-              className={cn(
-                'flex h-full flex-col overflow-hidden rounded-md border border-border bg-card',
-                item.colSpanClass
-              )}
-            >
-              <div className="relative h-60 w-full border-b border-border bg-background">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
+    return (
+        <section
+            id="instalaciones"
+            className="w-full bg-[#0A0A0B] text-[#FAFAFA]"
+        >
+            {/* Bloque fotográfico full-bleed */}
+            <div className="relative w-full min-h-[340px] lg:min-h-[460px] flex items-center overflow-hidden">
+                <img
+                    src="/images/hero-weight-room.jpg"
+                    alt="Interior de la sala de musculación FITNOW GYM"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
                 />
-              </div>
-              <div className="flex flex-col gap-2 p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-heading text-lg font-semibold tracking-normal text-foreground">
-                    {item.title}
-                  </h3>
-                  <span className="text-xs font-medium tracking-normal text-primary tabular-nums">
-                    {item.number}
-                  </span>
-                </div>
-                <p className="text-sm tracking-normal text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
+
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                        background:
+                            "linear-gradient(90deg, rgba(10,10,11,0.45) 0%, rgba(10,10,11,0.72) 52%, rgba(10,10,11,0.94) 100%)",
+                    }}
+                />
+
+                <Container className="relative z-10 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12">
+                    <div className="lg:col-span-6 lg:col-start-7">
+                        <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-[#FAFAFA] text-balance">
+                            Todo lo que necesitas para progresar en cada sesión.
+                        </h2>
+                    </div>
+                </Container>
+            </div>
+
+            {/* Lista de 4 áreas numeradas */}
+            <div className="border-t border-white/15">
+                <Container>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
+                        {FACILITY_ZONES.map((zone, index) => (
+                            <div
+                                key={zone.number}
+                                className={`py-7 lg:py-8 flex flex-col gap-2 ${
+                                    index === 0
+                                        ? "lg:pr-6"
+                                        : index === FACILITY_ZONES.length - 1
+                                            ? "lg:pl-6"
+                                            : "lg:px-6"
+                                } ${index >= 2 ? "sm:border-t sm:border-white/15 lg:border-t-0" : ""} ${
+                                    index % 2 === 1 ? "sm:pl-6 sm:border-l sm:border-white/15 lg:border-l-0" : "sm:pr-6"
+                                }`}
+                            >
+                <span className="text-xs font-semibold text-[#00E5FF] tabular-nums">
+                  {zone.number}
+                </span>
+                                <h3 className="font-heading text-lg font-semibold text-[#FAFAFA]">
+                                    {zone.title}
+                                </h3>
+                            </div>
+                        ))}
+                    </div>
+                </Container>
+            </div>
+        </section>
+    );
 }

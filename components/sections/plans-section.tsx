@@ -1,169 +1,181 @@
-'use client';
+import Link from "next/link";
+import {IconCheck, IconX} from "@tabler/icons-react";
+import {Container} from "@/components/container";
+import {Button} from "@/components/ui/button";
 
-import Image from 'next/image';
-import { IconCashBanknote, IconCheck, IconX } from '@tabler/icons-react';
-import { Button } from '@/components/ui/button';
-import { Container } from '@/components/container';
-import { GYM_PLANS, type PlanId } from '@/lib/gym-data';
-import { cn } from '@/lib/utils';
-
-interface PlansSectionProps {
-  onSelectPlan: (planId: PlanId) => void;
+interface PlanFeature {
+  text: string;
+  included: boolean;
 }
 
-const PAYMENT_METHODS = [
-  { name: 'Yape', src: '/payment-methods/yape.png' },
-  { name: 'Plin', src: '/payment-methods/plin.png' },
-  { name: 'Visa', src: '/payment-methods/visa.png' },
-  { name: 'Mastercard', src: '/payment-methods/mastercard.png' },
+interface PlanItem {
+  id: "black" | "fitnow" | "vip";
+  name: string;
+  price: string;
+  badge?: string;
+  ctaLabel: string;
+  featured?: boolean;
+  features: PlanFeature[];
+}
+
+const PLANS: PlanItem[] = [
+  {
+    id: "black",
+    name: "Plan Black",
+    price: "S/ 69",
+    ctaLabel: "Elegir Plan Black",
+    features: [
+      { text: "Uso libre de máquinas en todo momento", included: true },
+      { text: "Acceso a 1 sede a tu elección", included: true },
+      { text: "1 ingreso por día en horario completo", included: true },
+      { text: "Sin asesoría de entrenadores en sala", included: false },
+    ],
+  },
+  {
+    id: "fitnow",
+    name: "Plan Fitnow",
+    price: "S/ 89",
+    badge: "Más elegido",
+    ctaLabel: "Empezar con Fitnow",
+    featured: true,
+    features: [
+      { text: "Uso libre de máquinas en todo momento", included: true },
+      {
+        text: "Asesoría de entrenadores en sala (uso, técnica y ejecución)",
+        included: true,
+      },
+      {
+        text: "Acceso a las 4 sedes (Canevaro, Av., Pasaje y Chorrillos Av. Huaylas)",
+        included: true,
+      },
+      { text: "1 ingreso por día en horario completo", included: true },
+    ],
+  },
+  {
+    id: "vip",
+    name: "Plan VIP",
+    price: "S/ 109",
+    ctaLabel: "Elegir Plan VIP",
+    features: [
+      { text: "Todo lo incluido en el Plan Fitnow", included: true },
+      { text: "Asesoría nutricional incluida", included: true },
+      {
+        text: "Hasta 5 invitados gratis al mes (1 por visita)",
+        included: true,
+      },
+      {
+        text: "Acceso a las 4 sedes (Canevaro, Av., Pasaje y Chorrillos Av. Huaylas)",
+        included: true,
+      },
+    ],
+  },
 ];
 
-export function PlansSection({ onSelectPlan }: PlansSectionProps) {
+export function PlansSection() {
   return (
-    <section id="planes" className="scroll-mt-24 py-12 lg:py-16">
-      <Container className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h2 className="font-heading text-3xl font-bold tracking-normal text-foreground sm:text-4xl">
-            Planes mensuales claros en Soles
-          </h2>
-          <p className="text-base tracking-normal text-muted-foreground">
-            Todos nuestros planes son individuales, mensuales y permiten 1
-            ingreso diario según tu disponibilidad.
-          </p>
-        </div>
+      <section
+          id="planes"
+          className="w-full bg-[#FAFAFA] text-[#09090B] py-16 lg:py-24"
+      >
+        <Container className="flex flex-col gap-10 lg:gap-12">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#09090B]">
+              Elige el plan que va contigo
+            </h2>
+            <p className="text-base text-[#52525B]">
+              Membresías mensuales individuales con un ingreso diario. Sin
+              contratos largos ni costos ocultos.
+            </p>
+          </div>
 
-        {/* Grid de 3 Planes */}
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-          {GYM_PLANS.map((plan) => (
-            <article
-              key={plan.id}
-              className={cn(
-                'flex h-full flex-col justify-between gap-6 rounded-md bg-card p-6',
-                plan.featured
-                  ? 'border-2 border-primary'
-                  : 'border border-border'
-              )}
-            >
-              <div className="flex flex-col gap-4">
-                <header className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-heading text-lg font-semibold tracking-normal text-foreground">
-                      {plan.name}
-                    </h3>
-                    {plan.badge && (
-                      <span className="rounded-md border border-primary bg-secondary px-2.5 py-1 text-xs font-medium tracking-normal text-primary">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            {PLANS.map((plan) => (
+                <article
+                    key={plan.id}
+                    className={`p-6 rounded-md bg-[#FFFFFF] border border-[#E4E4E7] flex flex-col justify-between gap-6 h-full ${
+                        plan.featured ? "border-t-[3px] border-t-[#00E5FF]" : ""
+                    }`}
+                >
+                  <div className="flex flex-col gap-5">
+                    <header className="flex flex-col gap-2">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="font-heading text-lg font-semibold text-[#09090B]">
+                          {plan.name}
+                        </h3>
+                        {plan.badge && (
+                            <span className="text-xs font-medium text-[#09090B]">
                         {plan.badge}
                       </span>
-                    )}
-                  </div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-heading text-4xl font-bold tracking-normal text-foreground tabular-nums">
-                      S/ {plan.price}
-                    </span>
-                    <span className="text-sm tracking-normal text-muted-foreground">
-                      {plan.periodLabel}
-                    </span>
-                  </div>
-                </header>
-
-                <ul className="flex flex-col gap-3 border-t border-border pt-4">
-                  {plan.features.map((feature) => (
-                    <li key={feature.text} className="flex items-start gap-2.5">
-                      {feature.included ? (
-                        <IconCheck
-                          size={16}
-                          stroke={1.5}
-                          className="mt-0.5 shrink-0 text-primary"
-                        />
-                      ) : (
-                        <IconX
-                          size={16}
-                          stroke={1.5}
-                          className="mt-0.5 shrink-0 text-muted-foreground"
-                        />
-                      )}
-                      <span
-                        className={cn(
-                          'text-sm tracking-normal tabular-nums',
-                          feature.included
-                            ? 'text-foreground'
-                            : 'text-muted-foreground'
                         )}
-                      >
+                      </div>
+
+                      <div className="flex items-baseline gap-1.5">
+                    <span className="font-heading text-3xl lg:text-4xl font-bold text-[#09090B] tabular-nums">
+                      {plan.price}
+                    </span>
+                        <span className="text-sm text-[#52525B]">/ mes</span>
+                      </div>
+                    </header>
+
+                    <ul className="flex flex-col gap-3 pt-4 border-t border-[#E4E4E7]">
+                      {plan.features.map((feature) => (
+                          <li key={feature.text} className="flex items-start gap-2.5">
+                            {feature.included ? (
+                                <IconCheck
+                                    size={16}
+                                    stroke={1.5}
+                                    className="mt-0.5 text-[#09090B] shrink-0"
+                                />
+                            ) : (
+                                <IconX
+                                    size={16}
+                                    stroke={1.5}
+                                    className="mt-0.5 text-[#71717A] shrink-0"
+                                />
+                            )}
+                            <span
+                                className={`text-sm ${
+                                    feature.included ? "text-[#09090B]" : "text-[#52525B]"
+                                }`}
+                            >
                         {feature.text}
                       </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                          </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <footer>
-                <Button
-                  type="button"
-                  variant={plan.featured ? 'default' : 'secondary'}
-                  onClick={() => onSelectPlan(plan.id)}
-                  className={cn(
-                    'h-10 w-full rounded-md px-5 text-sm font-semibold tracking-normal',
-                    plan.featured
-                      ? 'bg-primary text-primary-foreground hover:bg-primary-hover'
-                      : 'border border-border bg-secondary text-foreground hover:bg-border'
-                  )}
-                >
-                  {plan.ctaLabel}
-                </Button>
-              </footer>
-            </article>
-          ))}
-        </div>
-
-        {/* Métodos de Pago Visuales */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-border bg-card p-4">
-          <span className="text-sm font-semibold tracking-normal text-foreground">
-            Métodos de pago aceptados en recepción:
-          </span>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {PAYMENT_METHODS.map((method) => (
-              <div
-                key={method.name}
-                className="flex h-10 items-center gap-2 rounded-md border border-border bg-secondary px-3.5"
-              >
-                <Image
-                  src={method.src}
-                  alt={`Logo ${method.name}`}
-                  unoptimized
-                  width={22}
-                  height={22}
-                  className="h-5 w-auto shrink-0 object-contain"
-                />
-                <span className="text-xs font-medium tracking-normal text-foreground">
-                  {method.name}
-                </span>
-              </div>
+                  <footer>
+                    {plan.featured ? (
+                        <Button
+                            asChild
+                            className="h-10 w-full rounded-md bg-[#00E5FF] hover:bg-[#00C4DB] text-[#050507] font-semibold"
+                        >
+                          <Link href={`/checkout?plan=${plan.id}`}>
+                            {plan.ctaLabel}
+                          </Link>
+                        </Button>
+                    ) : (
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="h-10 w-full rounded-md border-[#09090B] bg-transparent text-[#09090B] hover:bg-[#F4F4F5] font-semibold"
+                        >
+                          <Link href={`/checkout?plan=${plan.id}`}>
+                            {plan.ctaLabel}
+                          </Link>
+                        </Button>
+                    )}
+                  </footer>
+                </article>
             ))}
-
-            {/* Efectivo S/ */}
-            <div className="flex h-10 items-center gap-2 rounded-md border border-border bg-secondary px-3.5">
-              <IconCashBanknote
-                size={20}
-                stroke={1.5}
-                className="shrink-0 text-primary"
-              />
-              <span className="text-xs font-medium tracking-normal text-foreground tabular-nums">
-                Efectivo S/
-              </span>
-            </div>
           </div>
-        </div>
 
-        {/* Nota compacta de condiciones */}
-        <p className="text-sm tracking-normal text-muted-foreground">
-          Planes 100% mensuales e individuales · 1 ingreso por día · La vigencia
-          corre desde la fecha indicada al matricularte sin congelamientos,
-          traspasos ni devoluciones. La asesoría en sala es orientación técnica
-          general (no entrenamiento personalizado 1 a 1).
-        </p>
-      </Container>
-    </section>
+          <p className="text-sm text-[#52525B] pt-4 border-t border-[#E4E4E7]">
+            Paga en línea con tarjeta o Yape vía Izipay, o acércate a recepción con
+            Plin o efectivo.
+          </p>
+        </Container>
+      </section>
   );
 }

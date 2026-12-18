@@ -1,67 +1,84 @@
-import { IconAlertTriangle } from '@tabler/icons-react';
-import { Container } from '@/components/container';
-import { GYM_RULES_COLUMNS } from '@/lib/gym-data';
+import {Container} from "@/components/container";
+
+const RULE_COLUMNS = [
+  {
+    title: "Ingreso y vestimenta",
+    items: [
+      "DNI y toalla personal obligatorios en recepción.",
+      "Ropa deportiva y zapatillas (prohibido sandalias o entrenar descalzo).",
+      "Uso obligatorio de desodorante.",
+      "No menores de 14 años, mascotas ni acompañantes no inscritos.",
+    ],
+  },
+  {
+    title: "Uso de sala y equipos",
+    items: [
+      "Compartir máquinas en horas punta.",
+      "Prohibido azotar discos, mancuernas o poleas.",
+      "Ordenar implementos al terminar cada serie.",
+      "Prohibido alimentos en sala o conectar dispositivos a parlantes.",
+    ],
+  },
+  {
+    title: "Lockers y normas generales",
+    items: [
+      "Prohibido ingresar mochilas o maletines a sala.",
+      "Lockers de uso exclusivo durante el entrenamiento con candado personal (se abren al cierre).",
+      "Prohibido entrenadores externos.",
+      "Aceptación total del reglamento al matricularse.",
+    ],
+  },
+];
 
 export function RulesSection() {
   return (
-    <section id="reglamento" className="scroll-mt-24 py-12 lg:py-16">
-      <Container className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h2 className="font-heading text-3xl font-bold tracking-normal text-foreground sm:text-4xl">
-            Cultura y reglamento FIT NOW
+      <section
+          id="reglamento"
+          className="w-full bg-[#0A0A0B] text-[#FAFAFA] py-16 lg:py-24"
+      >
+        <Container className="flex flex-col gap-10">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FAFAFA]">
+            Reglas simples para entrenar cómodos
           </h2>
-          <p className="text-base tracking-normal text-muted-foreground">
-            Normas claras de convivencia, higiene y cuidado del equipamiento en
-            nuestras tres sedes.
-          </p>
-        </div>
 
-        {/* Aviso obligatorio de toalla y DNI (borde perimetral uniforme de 1px) */}
-        <div className="flex items-start gap-4 rounded-md border border-primary/50 bg-card p-6">
-          <IconAlertTriangle
-            size={24}
-            stroke={1.5}
-            className="mt-0.5 shrink-0 text-primary"
-          />
-          <div className="flex flex-col gap-1">
-            <h3 className="font-heading text-lg font-semibold tracking-normal text-foreground">
-              Uso obligatorio de toalla personal en recepción y sala
+          {/* Aviso obligatorio sin ícono */}
+          <div className="p-6 rounded-md border border-[#27272A] flex flex-col gap-1.5">
+            <h3 className="font-heading text-lg font-semibold text-[#FAFAFA]">
+              Uso obligatorio de toalla personal y DNI en recepción y sala.
             </h3>
-            <p className="text-sm tracking-normal text-muted-foreground">
-              Antes de ingresar deberás mostrar tu toalla personal y brindar tu
-              número de DNI en recepción. Sin toalla el acceso será denegado sin
-              excepción.
+            <p className="text-sm text-[#A1A1AA]">
+              Antes de ingresar deberás mostrar tu toalla personal y dar tu número
+              de DNI en recepción. Sin toalla no es posible acceder.
             </p>
           </div>
-        </div>
 
-        {/* 3 Columnas de Normas */}
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-          {GYM_RULES_COLUMNS.map((column) => (
-            <article
-              key={column.title}
-              className="flex h-full flex-col gap-4 rounded-md border border-border bg-card p-6"
-            >
-              <h3 className="font-heading text-lg font-semibold tracking-normal text-foreground">
-                {column.title}
-              </h3>
-              <ul className="flex flex-col gap-3 border-t border-border pt-4">
-                {column.rules.map((rule) => (
-                  <li
-                    key={rule}
-                    className="flex items-start gap-2 text-sm tracking-normal text-muted-foreground tabular-nums"
-                  >
-                    <span className="text-primary" aria-hidden="true">
-                      •
-                    </span>
-                    <span>{rule}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </section>
+          {/* 3 columnas abiertas */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+            {RULE_COLUMNS.map((column, index) => (
+                <div
+                    key={column.title}
+                    className={`py-7 lg:py-0 flex flex-col gap-3 ${
+                        index === 0
+                            ? "lg:pr-8"
+                            : index === RULE_COLUMNS.length - 1
+                                ? "lg:pl-8"
+                                : "lg:px-8"
+                    }`}
+                >
+                  <h3 className="font-heading text-lg font-semibold text-[#FAFAFA]">
+                    {column.title}
+                  </h3>
+                  <ul className="flex flex-col gap-2.5">
+                    {column.items.map((item) => (
+                        <li key={item} className="text-sm text-[#A1A1AA] tabular-nums">
+                          {item}
+                        </li>
+                    ))}
+                  </ul>
+                </div>
+            ))}
+          </div>
+        </Container>
+      </section>
   );
 }

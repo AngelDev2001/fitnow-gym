@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
-import { Geist_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import type {Metadata} from 'next';
+import {Geist_Mono, Inter, Plus_Jakarta_Sans} from 'next/font/google';
 import './globals.css';
-import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
-import { Toaster } from '@/components/ui/sonner';
+import {Header} from '@/components/layout/header';
+import {Footer} from '@/components/layout/footer';
+import {Toaster} from '@/components/ui/sonner';
+import {MobileStickyBar} from "@/components/layout/mobile-sticky-bar";
 
 const inter = Inter({
   variable: '--font-sans',
@@ -84,9 +85,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <Toaster />
-        <Header />
+        <Header/>
         <main className="flex-1">{children}</main>
-        <Footer />
+      <Footer/>
+        <MobileStickyBar/>
       </body>
     </html>
   );
